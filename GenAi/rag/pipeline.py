@@ -25,12 +25,27 @@ class LangChainRAGPipeline:
 
     def __init__(self, settings: RAGConfig = config):
         self.settings = settings
-        self.embeddings = get_embeddings(model_name=settings.embedding_model)
-        self.store_manager = FAISSVectorStoreManager(
-            embeddings=self.embeddings,
-            store_dir=settings.vector_store_dir,
-        )
+        self._embeddings = None
+        self._store_manager = None
         self._llm = None
+
+    @property
+    def embeddings(self):
+        if self._embeddings is None:
+            self._embeddings = get_embeddings(
+                model_name=self.settings.embedding_model,
+                hf_token=self.settings.hf_token,
+            )
+        return self._embeddings
+
+    @property
+    def store_manager(self) -> FAISSVectorStoreManager:
+        if self._store_manager is None:
+            self._store_manager = FAISSVectorStoreManager(
+                embeddings=self.embeddings,
+                store_dir=self.settings.vector_store_dir,
+            )
+        return self._store_manager
 
     @property
     def llm(self):
