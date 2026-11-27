@@ -51,7 +51,8 @@ def verify_token(token: str):
 def get_current_user(token: str = Depends(oauth2_scheme)):
     try:
         payload = verify_token(token)
-    except Exception:
+    except Exception as e:
+        print("JWT ERROR:", repr(e))
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token."
@@ -61,7 +62,7 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
     username = payload.get("username")
     full_name = payload.get("full_name")
     avatar_url = payload.get("avatar_url")
-    role = payload.get("role")  # ✅ include role
+    role = payload.get("role")
 
     if user_id is None or username is None:
         raise HTTPException(
@@ -74,8 +75,7 @@ def get_current_user(token: str = Depends(oauth2_scheme)):
         "username": username,
         "full_name": full_name,
         "avatar_url": avatar_url,
-        "role": role  # ✅ return role
+        "role": role,
     }
-
 
 
