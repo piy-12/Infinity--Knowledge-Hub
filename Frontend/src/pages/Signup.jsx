@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Mail, Lock, Sun, Moon, User, Briefcase } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import projectlogo from "../assets/Logo2.png";
+import { API_BASE_URL } from "../api";
 
 function Signup() {
   const navigate = useNavigate();
@@ -69,7 +70,7 @@ function Signup() {
   }
 
   try {
-    const response = await fetch("http://127.0.0.1:8000/auth/signup", {
+    const response = await fetch(`${API_BASE_URL}/auth/signup`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

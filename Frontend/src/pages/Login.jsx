@@ -41,7 +41,7 @@ function Login() {
         role: selectedRole.toLowerCase(),
       });
       localStorage.setItem("token", res.data.access_token);
-      localStorage.setItem("user_id", res.data.user_id);
+      localStorage.setItem("user_id", res.data.user.id);
       localStorage.setItem("role", res.data.user.role);
       await new Promise((resolve) => setTimeout(resolve, 100));
 

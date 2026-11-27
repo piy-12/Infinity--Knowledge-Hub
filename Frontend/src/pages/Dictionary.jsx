@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Volume2, Trash2, Home, BookOpen, Sun, Moon } from "lucide-react";
 import { motion } from "framer-motion";
+import { API_BASE_URL } from "../api";
 
 function Dictionary() {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ function Dictionary() {
   const [history, setHistory] = useState([]);
   const [username, setUsername] = useState("Guest");
 
-  const API_BASE = "http://localhost:8000";
+  const API_BASE = API_BASE_URL;
 
   useEffect(() => {
     localStorage.setItem("theme", isDarkMode ? "dark" : "light");

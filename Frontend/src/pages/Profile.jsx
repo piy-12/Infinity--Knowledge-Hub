@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ArrowLeft, LogOut, Sun, Moon, User, Camera } from "lucide-react";
 import { motion } from "framer-motion";
+import { API_BASE_URL } from "../api";
 
 function Profile() {
   const [user, setUser] = useState({ email: "guest@example.com" });
@@ -15,14 +16,14 @@ function Profile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await fetch("http://localhost:8000/auth/me", {
+        const res = await fetch(`${API_BASE_URL}/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
         if (res.ok) {
           setUser(data);
           if (data.avatar_url)
-            setAvatar(`http://localhost:8000${data.avatar_url}`);
+            setAvatar(`${API_BASE_URL}${data.avatar_url}`);
         } else console.error(data.detail);
       } catch (err) {
         console.error("Error fetching profile:", err);
@@ -56,18 +57,18 @@ function Profile() {
     formData.append("file", newAvatar.file);
 
     try {
-      const res = await fetch("http://localhost:8000/auth/users/me/avatar", {
+      const res = await fetch(`${API_BASE_URL}/auth/users/me/avatar`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
       });
       const data = await res.json();
       if (res.ok) {
-        setAvatar(`http://localhost:8000${data.avatar_url}`);
+        setAvatar(`${API_BASE_URL}${data.avatar_url}`);
         setNewAvatar(null);
         localStorage.setItem(
           "userAvatar",
-          `http://localhost:8000${data.avatar_url}`
+          `${API_BASE_URL}${data.avatar_url}`
         );
       } else alert(`⚠️ ${data.detail}`);
     } catch (err) {
@@ -78,17 +79,17 @@ function Profile() {
   // Reset to default avatar
   const handleResetAvatar = async () => {
     try {
-      const res = await fetch("http://localhost:8000/auth/users/me/avatar", {
+      const res = await fetch(`${API_BASE_URL}/auth/users/me/avatar`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });
 
       const data = await res.json();
       if (res.ok) {
-        setAvatar(`http://localhost:8000${data.avatar_url}`);
+        setAvatar(`${API_BASE_URL}${data.avatar_url}`);
         localStorage.setItem(
           "userAvatar",
-          `http://localhost:8000${data.avatar_url}`
+          `${API_BASE_URL}${data.avatar_url}`
         );
       } else alert(`⚠️ ${data.detail}`);
     } catch (err) {

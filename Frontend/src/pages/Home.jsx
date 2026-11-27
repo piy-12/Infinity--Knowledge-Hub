@@ -11,8 +11,9 @@ import {
 import projectlogo from "../assets/Logo2.png";
 import api from "../api";
 import { useNavigate } from "react-router-dom";
+import api, { API_BASE_URL } from "../api";
 
-const API_BASE = "http://localhost:8000/genai";
+const API_BASE = `${API_BASE_URL}/genai`;
 
 // ─────────────────────────────────────────────
 // Mini Calculator
@@ -250,7 +251,7 @@ function Home() {
         const res = await api.get("/auth/me");
         setUser(res.data);
         if (res.data.avatar_url) {
-          const avatarLink = `http://127.0.0.1:8000${res.data.avatar_url}`;
+          const avatarLink = `${API_BASE_URL}${res.data.avatar_url}`;
           setAvatarUrl(avatarLink);
           localStorage.setItem("avatar", avatarLink);
         }
@@ -267,7 +268,7 @@ function Home() {
     if (!user?.id) return;
     const fetchSessions = async () => {
       try {
-        const res = await fetch(`${API_BASE}/sessions/${user.id}`);
+        const res = await fetch(`${API_BASE_URL}/sessions/${user.id}`);
         const data = await res.json();
         setSessions(Array.isArray(data) ? data : []);
       } catch (err) {
@@ -285,7 +286,7 @@ function Home() {
     formData.append("file", file);
     formData.append("user_id", user.id);
     try {
-      const response = await fetch(`${API_BASE}/upload`, { method: "POST", body: formData });
+      const response = await fetch(`${API_BASE_URL}/upload`, { method: "POST", body: formData });
       if (!response.ok) throw new Error("Upload failed");
       const data = await response.json();
       const fileMsg = {
@@ -314,12 +315,12 @@ function Home() {
     try {
       let activeSession = sessionId;
       if (!activeSession) {
-        const res = await fetch(`${API_BASE}/new_session`, { method: "POST" });
+        const res = await fetch(`${API_BASE_URL}/new_session`, { method: "POST" });
         const session = await res.json();
         activeSession = session.id;
         setCurrentSessionId(activeSession);
       }
-      const res = await fetch(`${API_BASE}/messages/${activeSession}`);
+      const res = await fetch(`${API_BASE_URL}/messages/${activeSession}`);
       const data = await res.json();
       const formatted = data.map((m) => ({ type: m.sender === "user" ? "user" : "assistant", content: m.message }));
       setMessages(formatted);
@@ -334,7 +335,7 @@ function Home() {
     try {
       const formData = new FormData();
       formData.append("user_id", uid);
-      const res = await fetch(`${API_BASE}/new_session`, { method: "POST", body: formData });
+      const res = await fetch(`${API_BASE_URL}/new_session`, { method: "POST", body: formData });
       const data = await res.json();
       if (!data.session_id) { console.error("No session ID returned:", data); return; }
       setCurrentSessionId(data.session_id);
@@ -370,7 +371,7 @@ function Home() {
     setInputValue("");
     try {
       const payload = { session_id: currentSessionId, user_id: user.id, prompt: messageText };
-      const res = await fetch(`${API_BASE}/query`, {
+      const res = await fetch(`${API_BASE_URL}/query`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -405,7 +406,7 @@ if (voiceEnabled) {
     if (!user?.id) return;
     try {
       const payload = { user_id: user.id, content: noteContent };
-      const res = await fetch(`http://localhost:8000/notes/create`, {
+      const res = await fetch(`${API_BASE_URL}/notes/create`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

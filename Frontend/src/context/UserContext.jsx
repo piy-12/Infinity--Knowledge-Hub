@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { API_BASE_URL } from "../api";
 
 const UserContext = createContext();
 
@@ -22,7 +23,7 @@ export const UserProvider = ({ children }) => {
       }
 
       try {
-        const res = await fetch("http://localhost:8000/auth/me", {
+        const res = await fetch(`${API_BASE_URL}/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -49,7 +50,7 @@ export const UserProvider = ({ children }) => {
         if (data.avatar_url) {
           const fullAvatarUrl = data.avatar_url.startsWith("http")
             ? data.avatar_url
-            : `http://localhost:8000${data.avatar_url}`;
+            : `${API_BASE_URL}${data.avatar_url}`;
           setAvatar(fullAvatarUrl);
           localStorage.setItem("userAvatar", fullAvatarUrl);
         }

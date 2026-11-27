@@ -1,4 +1,5 @@
 import React, { useEffect, useState,useRef} from "react";
+import { API_BASE_URL } from "../api";
 import {
   Menu,
   X,
@@ -9,9 +10,9 @@ import {
   Home,
 } from "lucide-react";
 
-const API_BASE = "http://localhost:8000/library";
-const AUTH_BASE = "http://localhost:8000/auth";
-const FILES_BASE = "http://localhost:8000/books";
+const API_BASE = `${API_BASE_URL}/library`;
+const AUTH_BASE = `${API_BASE_URL}/auth`;
+const FILES_BASE = `${API_BASE_URL}/books`;
 const GUTENBERG_API = "https://gutendex.com/books";
 
 export default function Library() {

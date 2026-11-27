@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useUser } from "../context/UserContext";
+import { API_BASE_URL } from "../api";
 import {
   Menu,
   X,
@@ -24,7 +25,7 @@ if (!user?.id) return;
 const fetchNotes = async () => {  
   setLoading(true);  
   try {  
-    const res = await fetch(`http://localhost:8000/notes/${user.id}`);  
+    const res = await fetch(`${API_BASE_URL}/notes/${user.id}`);
     if (!res.ok) throw new Error("Failed to fetch notes");  
     const data = await res.json();  
     setNotes(data);  

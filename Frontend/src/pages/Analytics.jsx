@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useUser } from "../context/UserContext";
+import { API_BASE_URL } from "../api";
 import {
   Menu,
   X,
@@ -49,7 +50,7 @@ const logInteraction = async (action, duration = null) => {
       return;
     }
 
-    const res = await fetch("http://localhost:8000/analytics/log", {
+    const res = await fetch(`${API_BASE_URL}/analytics/log`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -96,7 +97,7 @@ useEffect(() => {
     if (!user_id) return;
 
     try {
-      const response = await fetch("http://localhost:8000/analytics/log", {
+      const response = await fetch(`${API_BASE_URL}/analytics/log`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
