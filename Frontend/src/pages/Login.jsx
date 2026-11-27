@@ -46,7 +46,7 @@ function Login() {
       await new Promise((resolve) => setTimeout(resolve, 100));
 
       setMessage("Login successful!");
-      navigate("/"); // or "/"
+      window.location.href = "/"; 
     } catch (err) {
       setMessage(err.response?.data?.detail || "Login failed");
     }
