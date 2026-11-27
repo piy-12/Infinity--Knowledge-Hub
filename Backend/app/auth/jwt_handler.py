@@ -7,7 +7,7 @@ import os
 # =====================================================
 # CONFIGURATION
 # =====================================================
-SECRET_KEY = os.getenv("SECRET_KEY")  # ⚠️ Change to a strong secret in production
+SECRET_KEY = os.getenv("SECRET_KEY", "piyush@123")  # ⚠️ Change to a strong secret in production
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
@@ -39,7 +39,8 @@ def verify_token(token: str):
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token has expired, please login again.",
         )
-    except JWTError:
+    except JWTError as e:
+        print("VERIFY JWT ERROR:", repr(e))
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token, please login again.",
